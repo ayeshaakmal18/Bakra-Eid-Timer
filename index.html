@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Bakra Eid Countdown</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    background:linear-gradient(135deg,#141E30,#243B55);
+    color:white;
+}
+
+.container{
+    text-align:center;
+    padding:40px;
+}
+
+h1{
+    margin-bottom:30px;
+    font-size:40px;
+}
+
+.timer{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.box{
+    width:180px;
+    padding:25px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(8px);
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+.box h2{
+    font-size:35px;
+    margin-bottom:10px;
+}
+
+.box p{
+    font-size:18px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🐐 Eid ul Adha 2026 Countdown</h1>
+
+    <div class="timer">
+        <div class="box">
+            <h2 id="days"></h2>
+            <p>Total Days</p>
+        </div>
+
+        <div class="box">
+            <h2 id="hours"></h2>
+            <p>Total Hours</p> 
+        </div>
+
+        <div class="box">
+            <h2 id="minutes"></h2>
+            <p>Total Minutes</p>
+        </div>
+
+        <div class="box">
+            <h2 id="seconds"></h2>
+            <p>Total Seconds</p>
+        </div>
+    </div>
+</div>
+
+<script>
+
+var targetDate = new Date("May 27, 2026 19:00:00").getTime();
+
+setInterval(function(){
+
+    var now = new Date().getTime();
+    var distance = targetDate - now;
+
+    // Total values (not remainder)
+    var totalDays = Math.floor(distance / (1000 * 60 * 60 * 24));
+    var totalHours = Math.floor(distance / (1000 * 60 * 60));
+    var totalMinutes = Math.floor(distance / (1000 * 60));
+    var totalSeconds = Math.floor(distance / 1000);
+
+    document.getElementById("days").innerHTML = totalDays;
+    document.getElementById("hours").innerHTML = totalHours;
+    document.getElementById("minutes").innerHTML = totalMinutes;
+    document.getElementById("seconds").innerHTML = totalSeconds;
+
+    if(distance < 0){
+        document.body.innerHTML = "<h1>🎉 Eid ul Adha Mubarak!</h1>";
+    }
+
+},1000);
+
+</script>
+
+</body>
+</html>
